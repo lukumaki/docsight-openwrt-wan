@@ -1,0 +1,29 @@
+{
+  "id": "community.openwrt_wan",
+  "name": "OpenWrt WAN Monitor",
+  "description": "Records WAN outages and reconnects of an OpenWrt router as DOCSight events.",
+  "version": "1.0.0",
+  "author": "lukumaki",
+  "minAppVersion": "2026.10",
+  "type": "integration",
+  "license": "MIT",
+  "contributes": {
+    "collector": "collector.py:OpenWrtWanCollector",
+    "routes": "routes.py",
+    "settings": "templates/openwrt_wan_settings.html",
+    "i18n": "i18n/",
+    "static": "static/"
+  },
+  "config": {
+    "openwrt_wan_enabled": false,
+    "openwrt_wan_url": "",
+    "openwrt_wan_username": "docsight",
+    "openwrt_wan_password": "",
+    "openwrt_wan_interface": "wan",
+    "openwrt_wan_interval": 60,
+    "openwrt_wan_verify_ssl": true
+  },
+  "config_secrets": [
+    "openwrt_wan_password"
+  ]
+}

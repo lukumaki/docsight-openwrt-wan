@@ -1,0 +1,82 @@
+{% set p = 'community.openwrt_wan.' %}
+<div class="settings-panel" id="panel-mod-community_openwrt_wan">
+  <div class="settings-card glass">
+    <div class="card-header">
+      <div class="card-title-group">
+        <div class="card-icon blue"><i data-lucide="router"></i></div>
+        <div>
+          <div class="card-title">{{ t.get(p ~ 'title') }}</div>
+          <div class="card-subtitle">{{ t.get(p ~ 'desc') }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <span class="toggle-title">{{ t.get(p ~ 'enabled') }}</span>
+        <span class="toggle-desc">{{ t.get(p ~ 'enabled_hint') }}</span>
+      </div>
+      <input type="hidden" name="openwrt_wan_enabled" value="false">
+      <label class="toggle">
+        <input type="checkbox" name="openwrt_wan_enabled" value="true" aria-label="{{ t.get(p ~ 'enabled') }}"
+               {% if config.openwrt_wan_enabled %}checked{% endif %}>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="form-grid cols-2">
+      <div class="form-field">
+        <label class="form-label" for="openwrt_wan_url">{{ t.get(p ~ 'url') }}</label>
+        <input class="form-input" type="url" id="openwrt_wan_url" name="openwrt_wan_url"
+               value="{{ config.openwrt_wan_url }}" placeholder="http://192.168.1.1" autocomplete="off">
+        <span class="form-hint">{{ t.get(p ~ 'url_hint') }}</span>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="openwrt_wan_interface">{{ t.get(p ~ 'interface') }}</label>
+        <input class="form-input" type="text" id="openwrt_wan_interface" name="openwrt_wan_interface"
+               value="{{ config.openwrt_wan_interface }}" autocomplete="off">
+        <span class="form-hint">{{ t.get(p ~ 'interface_hint') }}</span>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="openwrt_wan_username">{{ t.get(p ~ 'username') }}</label>
+        <input class="form-input" type="text" id="openwrt_wan_username" name="openwrt_wan_username"
+               value="{{ config.openwrt_wan_username }}" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="openwrt_wan_password">{{ t.get(p ~ 'password') }}</label>
+        <input class="form-input" type="password" id="openwrt_wan_password" name="openwrt_wan_password"
+               value="" placeholder="{% if config.openwrt_wan_password %}{{ t.get('saved_ph', 'Saved') }}{% endif %}"
+               data-config-secret="true"{% if config.openwrt_wan_password %} data-saved-secret="true"{% endif %}
+               autocomplete="new-password">
+        <span class="form-hint">{{ t.get(p ~ 'password_hint') }}</span>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="openwrt_wan_interval">{{ t.get(p ~ 'interval') }}</label>
+        <input class="form-input" type="number" id="openwrt_wan_interval" name="openwrt_wan_interval"
+               value="{{ config.openwrt_wan_interval }}" min="10" max="3600">
+        <span class="form-hint">{{ t.get(p ~ 'interval_hint') }}</span>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <span class="toggle-title">{{ t.get(p ~ 'verify_ssl') }}</span>
+        <span class="toggle-desc">{{ t.get(p ~ 'verify_ssl_hint') }}</span>
+      </div>
+      <input type="hidden" name="openwrt_wan_verify_ssl" value="false">
+      <label class="toggle">
+        <input type="checkbox" name="openwrt_wan_verify_ssl" value="true" aria-label="{{ t.get(p ~ 'verify_ssl') }}"
+               {% if config.openwrt_wan_verify_ssl %}checked{% endif %}>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-ghost btn-sm" id="openwrt-wan-test"
+              data-up="{{ t.get(p ~ 'test_up') }}" data-down="{{ t.get(p ~ 'test_down') }}"
+              data-failed="{{ t.get(p ~ 'test_failed') }}">{{ t.get(p ~ 'test') }}</button>
+      <span class="form-hint">{{ t.get(p ~ 'test_hint') }}</span>
+    </div>
+    <div class="test-result" id="openwrt-wan-result" role="status"></div>
+  </div>
+</div>
